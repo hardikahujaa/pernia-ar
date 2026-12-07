@@ -6,78 +6,61 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>AR test - Round 1</title>
+<title>Pernia's Pop-Up Alcove — Blender recreation</title>
 <style>
 :root{--bg:#f6f1ea;--fg:#2b2320;--card:#fff;--line:#e3d9cc;--acc:#8c2a20;--ok:#1d7a3c;--bad:#b3261e;--warn:#946200}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1715;--fg:#f1e9e0;--card:#27211e;--line:#3c332e;--acc:#e07a63;--ok:#5fcf86;--bad:#ff8a80;--warn:#ffc65c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
 main{max-width:640px;margin:0 auto}
-h1{font-size:22px;margin:4px 0 4px}
+h1{font-size:22px;margin:4px 0 4px;line-height:1.2}
 p{margin:6px 0}
 .small{font-size:13px;opacity:.8}
-#banner{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px;border:1px solid var(--line);background:var(--card)}
-#banner.ok{border-color:var(--ok)} #banner.warn{border-color:var(--warn)} #banner.bad{border-color:var(--bad)}
+#banner{display:none;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px;border:1px solid var(--line);background:var(--card)}
+#banner.warn{border-color:var(--warn)} #banner.bad{border-color:var(--bad)}
 #banner b{display:block;margin-bottom:2px}
-ol.steps{padding-left:20px;margin:8px 0 14px} ol.steps li{margin:3px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
-.card h2{font-size:17px;margin:0 0 2px}
-.card a.ar{display:block;margin:10px 0 8px;position:relative;border-radius:12px;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.card a.ar img{display:block;width:100%;height:auto}
-.card a.ar::after{content:"Tap to open";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--acc);color:#fff;font-weight:600;padding:10px 20px;border-radius:999px;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.meta{font-size:13px;margin-top:4px}
-.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid var(--line)}
-.chip.ok{color:var(--ok);border-color:var(--ok)} .chip.bad{color:var(--bad);border-color:var(--bad)}
-button{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 18px;width:100%}
-textarea{width:100%;height:150px;margin-top:10px;font:12px/1.35 ui-monospace,Menlo,monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px;display:none}
-a.plain{font-size:13px}
+a.ar{display:block;margin:14px 0 8px;position:relative;border-radius:16px;overflow:hidden;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+a.ar img{display:block;width:100%;height:auto}
+a.ar::after{content:"View in AR";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--acc);color:#fff;font-weight:600;padding:12px 26px;border-radius:999px;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+ol.steps{padding-left:20px;margin:10px 0 14px} ol.steps li{margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.card h2{font-size:15px;margin:0 0 2px}
+.card a.lite{display:inline-block;margin-top:8px;font-weight:600;color:#fff;background:var(--acc);padding:10px 18px;border-radius:10px;text-decoration:none}
+a.ar.thumb{margin:0;flex:0 0 42%;box-shadow:none}a.ar.thumb::after{content:"Open";font-size:14px;padding:7px 16px;bottom:8px}.row{display:flex;gap:12px;align-items:center}details{margin:10px 0;font-size:14px} summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
 <main>
-<h1>AR test - Round 1</h1>
-<p class="small">Four short tests. Each opens in AR on your iPhone. Open this page in <b>Safari</b>.</p>
-<div id="banner" class="warn"><b>Checking your browser...</b></div>
+<h1>Pernia's Pop-Up Alcove — Blender recreation</h1>
+<p class="small">A walk-in look at a 3D alcove I recreated in Blender. Open this page in <b>Safari</b> on an iPhone and tap the picture to see it in your room.</p>
+<div id="banner"></div>
+
+<a class="ar" rel="ar" href="pernia-alcove-full-v1.usdz"><img src="poster-v1.jpg" alt="Rendered view of the alcove: a red lehenga on a mannequin between two walls of jewellery shelves" width="1536" height="1024"></a>
 
 <ol class="steps">
-<li>Tap a picture below. If iPhone asks <b>"Open this 3D model?"</b>, tap <b>Allow</b>.</li>
-<li>Move the phone slowly over the floor until the model appears, then tap to place it.</li>
-<li>Do the tests in order (1, 2, 3, 4). For Test 2 take a screenshot (side button + volume up).</li>
-<li>At the bottom, tap <b>Copy results</b> and paste them into your message.</li>
+<li>Tap the picture. If iPhone asks <b>"Open this 3D model?"</b>, tap <b>Allow</b>.</li>
+<li>Point the camera at the floor and move the phone slowly until the alcove appears, then tap to place it.</li>
+<li>It opens at half size so it fits a room. <b>Pinch</b> with two fingers to make it bigger or smaller. Walk up close for the details.</li>
 </ol>
 
-<section class="card" id="c1">
-<h2>Test 1 - basic</h2>
-<p class="small">A small cube with "OPENED" on it, a gold ball and a pearl. Opens in about a second.</p>
-<a class="ar" rel="ar" href="t1-basic.usdz"><img src="p1-basic.jpg" alt="Test 1 basic model" width="640" height="480"></a>
-<div class="meta" data-file="t1-basic.usdz">Checking file...</div>
-<p class="small">Didn't open? Try the <a class="plain" href="t1-basic.usdz">direct link</a> and tell me what happens.</p>
-</section>
+<div class="card">
+<h2>Older or slower phone?</h2>
+<div class="row">
+<a class="ar thumb" rel="ar" href="pernia-alcove-lite-v1.usdz"><img src="poster-v1.jpg" alt="Lighter version of the alcove" width="1536" height="1024"></a>
+<p class="small">If the main model is slow or shows an error, tap this lighter version. Same alcove with simpler jewellery and smaller textures.</p>
+</div>
+</div>
 
-<section class="card" id="c2">
-<h2>Test 2 - colour chart</h2>
-<p class="small">A life-size chart standing on the floor with three balls in front. Stand about 1.5 m away, face it square-on, take a screenshot. Send the screenshot as a <b>file</b> (AirDrop, email, or WhatsApp "Document").</p>
-<a class="ar" rel="ar" href="t2-chart.usdz"><img src="p2-chart.jpg" alt="Test 2 colour chart" width="800" height="500"></a>
-<div class="meta" data-file="t2-chart.usdz">Checking file...</div>
-</section>
+<details>
+<summary>Nothing happens when I tap?</summary>
+<ul class="small">
+<li>Use <b>Safari</b>. Links opened inside Instagram, WhatsApp, Facebook or LinkedIn cannot show AR. Tap the share or ••• button and choose <b>Open in Safari</b>, or paste the address into Safari.</li>
+<li>Allow camera access if asked, and move the phone slowly over a textured floor.</li>
+<li>Direct files: <a href="pernia-alcove-full-v1.usdz">main model</a> · <a href="pernia-alcove-lite-v1.usdz">lighter model</a></li>
+</ul>
+</details>
 
-<section class="card" id="c3">
-<h2>Test 3 - big model</h2>
-<p class="small">A full-size mini alcove with a skirt, mannequin and 488 pearls. This is the heavy one: it checks your phone's memory limit. It may take a few seconds to open.</p>
-<a class="ar" rel="ar" href="t3-heavy.usdz"><img src="p3-heavy.jpg" alt="Test 3 big model" width="640" height="480"></a>
-<div class="meta" data-file="t3-heavy.usdz">Checking file...</div>
-</section>
-
-<section class="card" id="c4">
-<h2>Test 4 - lighter model</h2>
-<p class="small">Same scene with smaller textures and fewer triangles. Do this even if Test 3 worked.</p>
-<a class="ar" rel="ar" href="t4-lite.usdz"><img src="p4-lite.jpg" alt="Test 4 lighter model" width="640" height="480"></a>
-<div class="meta" data-file="t4-lite.usdz">Checking file...</div>
-</section>
-
-<button id="copy" type="button">Copy results</button>
-<textarea id="out" readonly></textarea>
-<p class="small" style="margin-top:14px">Test page for a Blender recreation of a pop-up shop alcove. Not affiliated with any brand.</p>
+<p class="small">Colours are tuned to look like the Blender renders on an iPhone screen. Gold and pearls react to your room's light, so they will change as you move around. A personal Blender project, not affiliated with any brand.</p>
 </main>
 <script>
 (function(){
@@ -87,39 +70,11 @@ a.plain{font-size:13px}
   var other=/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
   var safari=isIOS&&/Safari\//.test(ua)&&!inApp&&!other;
   var b=document.getElementById("banner");
-  function setB(cls,t,m){b.className=cls;b.innerHTML="<b>"+t+"</b>"+m}
-  if(!isIOS) setB("bad","This is not an iPhone","These tests need an iPhone. Open this same link on the iPhone, in Safari.");
-  else if(inApp||(!safari&&!other)) setB("bad","This looks like an in-app browser","AR will not open here. Tap the ••• or Share/compass icon and choose <b>Open in Safari</b>, or copy this link into Safari: <b>"+location.href.replace(/[?#].*$/,"")+"</b>");
-  else if(other) setB("warn","You are not in Safari","If a test does not open, open this page in Safari and try again.");
-  else setB("ok","Safari detected","You're in the right browser.");
-  var relOK=false; try{relOK=document.createElement("a").relList.supports("ar")}catch(e){}
-  var rows=[]; var files=[].slice.call(document.querySelectorAll("[data-file]"));
-  var firstHeaders="";
-  var jobs=files.map(function(el,idx){
-    var f=el.getAttribute("data-file");
-    return fetch(f,{method:"HEAD",cache:"no-store"}).then(function(r){
-      var t=r.headers.get("content-type")||"(none)", L=r.headers.get("content-length");
-      var good=/model\/vnd\.usdz\+zip/i.test(t);
-      el.innerHTML='<span class="chip '+(good?"ok":"bad")+'">'+(good?"file type OK":"file type may be wrong")+'</span> '+t+(L?' - '+(L<1048576?Math.round(L/1024)+' KB':(L/1048576).toFixed(1)+' MB'):'');
-      rows.push("file: "+f+" | status "+r.status+" | type: "+t+" | bytes: "+(L||"?"));
-      if(idx===0){var h=[];r.headers.forEach(function(v,k){h.push(k+": "+v)});firstHeaders=h.join("\n")}
-    }).catch(function(e){
-      el.innerHTML='<span class="chip bad">could not check</span> '+e;
-      rows.push("file: "+f+" | check failed: "+e);
-    });
-  });
-  document.getElementById("copy").addEventListener("click",function(){
-    Promise.all(jobs).then(function(){
-      var txt=["PERNIA AR ROUND 1 RESULTS","time: "+new Date().toISOString(),"page: "+location.href.replace(/[?#].*$/,""),
-        "safari-detected: "+safari+" | in-app: "+inApp+" | other-browser: "+other+" | rel=ar supported: "+relOK,
-        "screen: "+screen.width+"x"+screen.height+" @"+window.devicePixelRatio,"ua: "+ua,""].concat(rows.sort(),["","first-file headers:",firstHeaders,"",
-        "TELL ME FOR EACH TEST: opened? how many seconds? any error text? looked right?"]).join("\n");
-      var ta=document.getElementById("out"); ta.style.display="block"; ta.value=txt; ta.focus(); ta.select();
-      var done=function(){document.getElementById("copy").textContent="Copied - now paste into your message"};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){try{document.execCommand("copy");done()}catch(e){}})}
-      else{try{document.execCommand("copy");done()}catch(e){}}
-    });
-  });
+  function show(cls,t,m){b.className=cls;b.style.display="block";b.innerHTML="<b>"+t+"</b>"+m}
+  var here=location.href.replace(/[?#].*$/,"");
+  if(!isIOS) show("bad","Open this on an iPhone","AR works on iPhone. Send this link to your iPhone and open it in Safari: <b>"+here+"</b>. On a computer you can still download the 3D model below.");
+  else if(inApp||(!safari&&!other)) show("bad","Open in Safari for AR","This looks like an in-app browser, where AR will not open. Tap the share or ••• button and choose <b>Open in Safari</b>, or copy this address into Safari: <b>"+here+"</b>");
+  else if(other) show("warn","Safari works best","If the picture does not open AR, open this page in Safari.");
 })();
 </script>
 </body>
